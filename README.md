@@ -166,7 +166,7 @@ Skript:
 
 1. zjistí z `ze-zasedani-rady-a-zastupitelstva/index.md`, jaké nejnovější datum jednání
    Rady a Zastupitelstva už na stránce je,
-2. projde seznamy jednání na praha12.cz od toho data dál,
+2. projde seznamy jednání na praha12.cz (volební období 2026–2030 i 2022–2026) od toho data dál,
 3. u každého jednání najde body programu zmiňující Cholupice (a odvozené názvy jako
    „Dolnocholupická“/„Hornocholupická“) a okolí,
 4. nalezené body doplní na stránku (nejnovější nahoře), podle potřeby založí i nový

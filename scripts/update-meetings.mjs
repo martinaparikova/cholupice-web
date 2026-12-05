@@ -33,34 +33,86 @@ const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const INDEX_FILE = path.join(ROOT, "ze-zasedani-rady-a-zastupitelstva", "index.md");
 const DRY_RUN = process.argv.includes("--dry-run");
 const ADD_LINKS = process.argv.includes("--add-links");
+const USER_AGENT =
+  "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
 
 const TYPES = {
   rada: {
     label: "Rada",
-    listUrl: "/volebni-obdobi-2022-2026/ds-1710/archiv=0&p1=65977",
+    // Novější volební období první — skript projde všechna, dokud nenarazí na cutoff.
+    listUrls: [
+      "/volebni-obdobi-2026-2030/ds-1927/archiv=0",
+      "/volebni-obdobi-2022-2026/ds-1710/archiv=0&p1=65977",
+    ],
     // dates in list items read "... konané D. M. RRRR"
   },
   zastupitelstvo: {
     label: "Zastupitelstvo",
-    listUrl: "/volebni-obdobi-2022-2026/ds-1709/archiv=0&p1=64334",
+    listUrls: [
+      "/volebni-obdobi-2026-2030/ds-1926/archiv=0",
+      "/volebni-obdobi-2022-2026/ds-1709/archiv=0&p1=64334",
+    ],
     // dates in list items read "... konaného D. M. RRRR"
   },
 };
 
 const CHOLUPICE_RE = /cholupic/i;
 const REQUEST_DELAY_MS = 250;
+const BOT_GATE_RE = /Pro zobrazení požadované stránky/;
+const sessionCookies = new Map();
 
 function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
-async function fetchHtml(url) {
-  const res = await fetch(url, {
-    headers: { "User-Agent": "Mozilla/5.0 (compatible; cholupice-web meetings updater)" },
-  });
+function cookieHeader() {
+  return [...sessionCookies.entries()].map(([name, value]) => `${name}=${value}`).join("; ");
+}
+
+function storeCookies(res) {
+  const raw = typeof res.headers.getSetCookie === "function" ? res.headers.getSetCookie() : [];
+  if (!raw.length) {
+    const single = res.headers.get("set-cookie");
+    if (single) raw.push(single);
+  }
+  for (const header of raw) {
+    const part = header.split(";")[0];
+    const i = part.indexOf("=");
+    if (i > 0) sessionCookies.set(part.slice(0, i), part.slice(i + 1));
+  }
+}
+
+function withXpr(url) {
+  const parsed = new URL(url, SITE);
+  if (!parsed.searchParams.has("xpr")) parsed.searchParams.set("xpr", "1");
+  return parsed.toString();
+}
+
+async function fetchOnce(url, referer) {
+  const headers = {
+    "User-Agent": USER_AGENT,
+    Accept: "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+    "Accept-Language": "cs,en;q=0.9",
+  };
+  const cookies = cookieHeader();
+  if (cookies) headers.Cookie = cookies;
+  if (referer) headers.Referer = referer;
+  const res = await fetch(url, { headers, redirect: "follow" });
+  storeCookies(res);
   if (!res.ok) throw new Error(`GET ${url} -> ${res.status}`);
-  const buf = Buffer.from(await res.arrayBuffer());
-  return buf.toString("utf8");
+  return Buffer.from(await res.arrayBuffer()).toString("utf8");
+}
+
+async function fetchHtml(url) {
+  const absolute = new URL(url, SITE).toString();
+  let html = await fetchOnce(absolute);
+  if (!BOT_GATE_RE.test(html)) return html;
+  // praha12.cz občas vyžaduje session cookie + druhé načtení s xpr=1.
+  html = await fetchOnce(withXpr(absolute), absolute);
+  if (BOT_GATE_RE.test(html)) {
+    throw new Error(`GET ${absolute}: web stále blokuje automatický přístup`);
+  }
+  return html;
 }
 
 function decodeEntities(str) {
@@ -118,8 +170,7 @@ async function readCurrentLatestDates(content) {
 
 // --- 2. Scrape the list of meetings on praha12.cz ---------------------------
 
-async function fetchMeetingList(type, cutoffKey) {
-  const { listUrl } = TYPES[type];
+async function fetchMeetingListFromUrl(listUrl, cutoffKey) {
   const meetings = [];
   let page = 1;
   while (true) {
@@ -152,6 +203,21 @@ async function fetchMeetingList(type, cutoffKey) {
     if (found === 0 || hitCutoff) break;
     page += 1;
     if (page > 20) break; // safety net
+  }
+  return meetings;
+}
+
+async function fetchMeetingList(type, cutoffKey) {
+  const { listUrls } = TYPES[type];
+  const meetings = [];
+  const seen = new Set();
+  for (const listUrl of listUrls) {
+    for (const meeting of await fetchMeetingListFromUrl(listUrl, cutoffKey)) {
+      const id = `${meeting.key}|${meeting.url}`;
+      if (seen.has(id)) continue;
+      seen.add(id);
+      meetings.push(meeting);
+    }
   }
   // newest first
   meetings.sort((a, b) => b.key - a.key);
