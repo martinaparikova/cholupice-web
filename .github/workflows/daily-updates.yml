@@ -1,0 +1,98 @@
+name: Daily content updates
+
+on:
+  schedule:
+    # ~7:17 SEČ / 8:17 SELČ — mimo špičku na začátku hodiny
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: daily-content-updates
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Update meetings
+        id: meetings
+        run: |
+          set -o pipefail
+          node scripts/update-meetings.mjs | tee meetings.log
+
+      - name: Update notice board
+        id: notice
+        run: |
+          set -o pipefail
+          node scripts/update-notice-board.mjs | tee notice-board.log
+
+      - name: Build summary and publish if changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+
+          {
+            echo "## Denní aktualizace Cholupice"
+            echo
+            echo "- Datum: $(date -u +'%Y-%m-%d %H:%M UTC')"
+            echo "- Běh: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+            echo
+            echo "### Jednání Rady a Zastupitelstva"
+            if grep -q 'Nic nového k doplnění' meetings.log; then
+              echo "- Nic nového"
+            else
+              grep -E '^  \+|Shrnutí|Doplněné odkazy' meetings.log || true
+            fi
+            echo
+            echo "### Úřední deska"
+            if grep -q 'Nalezeno 0 nových položek' notice-board.log; then
+              echo "- Nic nového"
+            else
+              grep -E '^Nalezeno |^- |^Zapsáno ' notice-board.log || true
+            fi
+            echo
+            echo "### Odkazy na web"
+            echo "- [Jednání Rady a Zastupitelstva](https://www.zitcholupice.cz/ze-zasedani-rady-a-zastupitelstva/)"
+            echo "- [Úřední deska](https://www.zitcholupice.cz/z-uredni-desky/)"
+          } | tee summary.md
+
+          cat summary.md >> "$GITHUB_STEP_SUMMARY"
+
+          if git diff --quiet; then
+            echo "No content changes."
+            exit 0
+          fi
+
+          TITLE="Aktualizace obsahu $(date -u +%Y-%m-%d)"
+          BODY="$(cat summary.md)"
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "$(printf '%s\n\n%s\n' "$TITLE" "$BODY")"
+          git push
+
+          # Issue = přehledný mail přes GitHub notifikace (bez SMTP)
+          gh label create "automaticka-aktualizace" \
+            --description "Denní automatická aktualizace obsahu" \
+            --color "0E8A16" \
+            --force
+          gh issue create \
+            --title "$TITLE" \
+            --body "$(printf '%s\n\n_Automaticky vytvořeno denním workflow._\n' "$BODY")" \
+            --label "automaticka-aktualizace"

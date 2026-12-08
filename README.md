@@ -153,10 +153,19 @@ přepíše i ruční úpravy provedené přímo v `.md` souborech (formátován�
 z WordPressu zůstane zachováno, ale cokoliv, co jste dopsaly navíc jen v Jekyllu,
 by se tím ztratilo).
 
+## Denní automatická aktualizace (GitHub Actions)
+
+Workflow [`.github/workflows/daily-updates.yml`](.github/workflows/daily-updates.yml)
+jednou denně (kolem 7:17 SEČ) spustí skripty pro jednání i úřední desku. Při změnách
+commitne na `main` a založí GitHub Issue se shrnutím a odkazy na web — tohle GitHub
+pošle mailem, pokud máte zapnuté notifikace na Issues (Watch → Custom → Issues, nebo
+participating). Lze spustit i ručně v **Actions → Daily content updates → Run workflow**.
+U veřejného repozitáře je to zdarma; scheduled workflow se ale po 60 dnech bez aktivity
+v repu automaticky vypne a je potřeba ho znovu zapnout.
+
 ## Doplnění jednání Rady a Zastupitelstva z praha12.cz
 
-Stránka „Ze zasedání Rady a Zastupitelstva“ se neaktualizuje automaticky — nová jednání
-je potřeba čas od času doplnit. Spusťte (vyžaduje [Node.js](https://nodejs.org/)):
+Nová jednání lze doplnit i ručně (vyžaduje [Node.js](https://nodejs.org/)):
 
 ```
 node scripts/update-meetings.mjs
