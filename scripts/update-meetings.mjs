@@ -21,8 +21,9 @@
  * v souboru). Pokud žádné nové jednání s Cholupicemi nenajde, soubor
  * nezmění.
  *
- * Použití:  node scripts/update-meetings.mjs [--dry-run] [--add-links]
+ * Použití:  node scripts/update-meetings.mjs [--dry-run] [--add-links] [--all-periods]
  * --add-links doplní ověřené odkazy i ke stávajícím bodům beze změny textu.
+ * --all-periods prohledá i volební období 2022–2026 (jinak jen 2026–2030).
  */
 import fs from "node:fs/promises";
 import path from "node:path";
@@ -33,25 +34,38 @@ const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const INDEX_FILE = path.join(ROOT, "ze-zasedani-rady-a-zastupitelstva", "index.md");
 const DRY_RUN = process.argv.includes("--dry-run");
 const ADD_LINKS = process.argv.includes("--add-links");
+const ALL_PERIODS = process.argv.includes("--all-periods");
 const USER_AGENT =
   "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
+
+const CURRENT_PERIOD = {
+  rada: ["/volebni-obdobi-2026-2030/ds-1927/archiv=0"],
+  zastupitelstvo: ["/volebni-obdobi-2026-2030/ds-1926/archiv=0"],
+};
+const PREVIOUS_PERIOD = {
+  rada: ["/volebni-obdobi-2022-2026/ds-1710/archiv=0&p1=65977"],
+  zastupitelstvo: ["/volebni-obdobi-2022-2026/ds-1709/archiv=0&p1=64334"],
+};
 
 const TYPES = {
   rada: {
     label: "Rada",
-    // Novější volební období první — skript projde všechna, dokud nenarazí na cutoff.
-    listUrls: [
-      "/volebni-obdobi-2026-2030/ds-1927/archiv=0",
-      "/volebni-obdobi-2022-2026/ds-1710/archiv=0&p1=65977",
-    ],
+    // Aktuální volební období 2026–2030 (ds-1927). Starší období jen s --all-periods.
+    get listUrls() {
+      return ALL_PERIODS || ADD_LINKS
+        ? [...CURRENT_PERIOD.rada, ...PREVIOUS_PERIOD.rada]
+        : [...CURRENT_PERIOD.rada];
+    },
     // dates in list items read "... konané D. M. RRRR"
   },
   zastupitelstvo: {
     label: "Zastupitelstvo",
-    listUrls: [
-      "/volebni-obdobi-2026-2030/ds-1926/archiv=0",
-      "/volebni-obdobi-2022-2026/ds-1709/archiv=0&p1=64334",
-    ],
+    // Aktuální volební období 2026–2030 (ds-1926).
+    get listUrls() {
+      return ALL_PERIODS || ADD_LINKS
+        ? [...CURRENT_PERIOD.zastupitelstvo, ...PREVIOUS_PERIOD.zastupitelstvo]
+        : [...CURRENT_PERIOD.zastupitelstvo];
+    },
     // dates in list items read "... konaného D. M. RRRR"
   },
 };
@@ -59,7 +73,7 @@ const TYPES = {
 const CHOLUPICE_RE = /cholupic/i;
 const REQUEST_DELAY_MS = 400;
 const FETCH_RETRIES = 5;
-const FETCH_TIMEOUT_MS = 45000;
+const FETCH_TIMEOUT_MS = 60000;
 const BOT_GATE_RE = /Pro zobrazení požadované stránky/;
 const sessionCookies = new Map();
 

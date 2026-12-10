@@ -182,12 +182,16 @@ Skript:
    rok ve filtru nahoře. Název bodu je přímým odkazem na veřejný dokument Prahy 12,
    který se otevře v nové záložce.
 
-Stávající záznamy nikdy nemaže ani neupravuje, pouze přidává nové — je tedy bezpečné ho
-spouštět opakovaně (např. jednou za pár týdnů). Pro náhled bez zápisu do souboru použijte
+Skript ve výchozím stavu čte jen volební období 2026–2030
+([Rada ds-1927](https://www.praha12.cz/volebni%2Dobdobi%2D2026%2D2030/ds-1927/archiv=0),
+Zastupitelstvo ds-1926). Stávající záznamy nikdy nemaže ani neupravuje, pouze přidává
+nové — je tedy bezpečné ho spouštět opakovaně. Pro náhled bez zápisu použijte
 `node scripts/update-meetings.mjs --dry-run`.
 
 Pro doplnění odkazů i ke starším záznamům spusťte
-`node scripts/update-meetings.mjs --add-links` (lze kombinovat s `--dry-run`).
+`node scripts/update-meetings.mjs --add-links` (lze kombinovat s `--dry-run`;
+prohledá i období 2022–2026). Jen starší období bez doplňování odkazů:
+`node scripts/update-meetings.mjs --all-periods`.
 Skript přiřazuje dokumenty podle typu jednání, data a jednoznačné shody názvu.
 Texty zachová; nejednoznačné nebo odlišně pojmenované body nechá bez odkazu.
 Neprohledává obsah PDF a zveřejnění na živém webu vyžaduje obvyklou publikaci změn.

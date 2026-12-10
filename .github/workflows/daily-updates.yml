@@ -30,22 +30,28 @@ jobs:
 
       - name: Update meetings
         id: meetings
+        continue-on-error: true
+        env:
+          NODE_OPTIONS: --dns-result-order=ipv4first
         uses: nick-fields/retry@v3
         with:
-          timeout_minutes: 20
-          max_attempts: 3
-          retry_wait_seconds: 60
+          timeout_minutes: 25
+          max_attempts: 4
+          retry_wait_seconds: 90
           command: |
             set -o pipefail
             node scripts/update-meetings.mjs | tee meetings.log
 
       - name: Update notice board
         id: notice
+        continue-on-error: true
+        env:
+          NODE_OPTIONS: --dns-result-order=ipv4first
         uses: nick-fields/retry@v3
         with:
           timeout_minutes: 15
-          max_attempts: 3
-          retry_wait_seconds: 45
+          max_attempts: 4
+          retry_wait_seconds: 60
           command: |
             set -o pipefail
             node scripts/update-notice-board.mjs | tee notice-board.log
@@ -53,8 +59,12 @@ jobs:
       - name: Build summary and publish if changed
         env:
           GH_TOKEN: ${{ github.token }}
+          MEETINGS_OK: ${{ steps.meetings.outcome }}
+          NOTICE_OK: ${{ steps.notice.outcome }}
         run: |
           set -euo pipefail
+
+          touch meetings.log notice-board.log
 
           {
             echo "## Denní aktualizace Cholupice"
@@ -63,14 +73,18 @@ jobs:
             echo "- Běh: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
             echo
             echo "### Jednání Rady a Zastupitelstva"
-            if grep -q 'Nic nového k doplnění' meetings.log; then
+            if [ "$MEETINGS_OK" != "success" ]; then
+              echo "- **Selhalo** (pravděpodobně dočasný výpadek praha12.cz). Workflow to zkusí znovu příště."
+            elif grep -q 'Nic nového k doplnění' meetings.log; then
               echo "- Nic nového"
             else
               grep -E '^  \+|Shrnutí|Doplněné odkazy' meetings.log || true
             fi
             echo
             echo "### Úřední deska"
-            if grep -q 'Nalezeno 0 nových položek' notice-board.log; then
+            if [ "$NOTICE_OK" != "success" ]; then
+              echo "- **Selhalo** (pravděpodobně dočasný výpadek praha12.cz)."
+            elif grep -q 'Nalezeno 0 nových položek' notice-board.log; then
               echo "- Nic nového"
             else
               grep -E '^Nalezeno |^- |^Zapsáno ' notice-board.log || true
@@ -79,12 +93,28 @@ jobs:
             echo "### Odkazy na web"
             echo "- [Jednání Rady a Zastupitelstva](https://www.zitcholupice.cz/ze-zasedani-rady-a-zastupitelstva/)"
             echo "- [Úřední deska](https://www.zitcholupice.cz/z-uredni-desky/)"
+            echo "- [Zdroj Rada 2026–2030](https://www.praha12.cz/volebni%2Dobdobi%2D2026%2D2030/ds-1927/archiv=0)"
           } | tee summary.md
 
           cat summary.md >> "$GITHUB_STEP_SUMMARY"
 
+          gh label create "automaticka-aktualizace" \
+            --description "Denní automatická aktualizace obsahu" \
+            --color "0E8A16" \
+            --force
+
+          if [ "$MEETINGS_OK" != "success" ] || [ "$NOTICE_OK" != "success" ]; then
+            gh issue create \
+              --title "Selhání denní aktualizace $(date -u +%Y-%m-%d)" \
+              --body "$(printf '%s\n\n_Automaticky vytvořeno denním workflow._\n' "$(cat summary.md)")" \
+              --label "automaticka-aktualizace" || true
+          fi
+
           if git diff --quiet; then
             echo "No content changes."
+            if [ "$MEETINGS_OK" != "success" ] || [ "$NOTICE_OK" != "success" ]; then
+              exit 1
+            fi
             exit 0
           fi
 
@@ -98,11 +128,11 @@ jobs:
           git push
 
           # Issue = přehledný mail přes GitHub notifikace (bez SMTP)
-          gh label create "automaticka-aktualizace" \
-            --description "Denní automatická aktualizace obsahu" \
-            --color "0E8A16" \
-            --force
           gh issue create \
             --title "$TITLE" \
             --body "$(printf '%s\n\n_Automaticky vytvořeno denním workflow._\n' "$BODY")" \
             --label "automaticka-aktualizace"
+
+          if [ "$MEETINGS_OK" != "success" ] || [ "$NOTICE_OK" != "success" ]; then
+            exit 1
+          fi
