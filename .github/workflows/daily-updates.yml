@@ -30,15 +30,25 @@ jobs:
 
       - name: Update meetings
         id: meetings
-        run: |
-          set -o pipefail
-          node scripts/update-meetings.mjs | tee meetings.log
+        uses: nick-fields/retry@v3
+        with:
+          timeout_minutes: 20
+          max_attempts: 3
+          retry_wait_seconds: 60
+          command: |
+            set -o pipefail
+            node scripts/update-meetings.mjs | tee meetings.log
 
       - name: Update notice board
         id: notice
-        run: |
-          set -o pipefail
-          node scripts/update-notice-board.mjs | tee notice-board.log
+        uses: nick-fields/retry@v3
+        with:
+          timeout_minutes: 15
+          max_attempts: 3
+          retry_wait_seconds: 45
+          command: |
+            set -o pipefail
+            node scripts/update-notice-board.mjs | tee notice-board.log
 
       - name: Build summary and publish if changed
         env:

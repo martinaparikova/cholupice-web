@@ -18,6 +18,47 @@ const DRY_RUN = process.argv.includes("--dry-run");
 const CHOLUPICE_RE = /\b(?:cholupic\w*|dolnocholupick\w*|hornocholupick\w*|ražick\w*|razick\w*|k\s+dýmači|k\s+dymači|podchýšsk\w*|podchys\w*|kestřansk\w*|kestransk\w*|mokřadn\w*|mokr adn\w*)\b/iu;
 const ENTRY_MARKER = "    <!-- notice-board-entries -->\n    <!-- /notice-board-entries -->";
 const REQUEST_HEADERS = { "User-Agent": "Mozilla/5.0 (compatible; cholupice-web notice-board archiver)" };
+const FETCH_RETRIES = 5;
+const FETCH_TIMEOUT_MS = 45000;
+
+function sleep(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+function isRetryableFetchError(error) {
+  const code = error?.cause?.code || error?.code || "";
+  const name = error?.name || "";
+  const message = String(error?.message || error);
+  return (
+    name === "TimeoutError" ||
+    name === "AbortError" ||
+    ["ETIMEDOUT", "ECONNRESET", "ECONNREFUSED", "EAI_AGAIN", "ENOTFOUND", "UND_ERR_CONNECT_TIMEOUT", "UND_ERR_HEADERS_TIMEOUT", "UND_ERR_BODY_TIMEOUT"].includes(code) ||
+    /fetch failed|aborted|timeout/i.test(message)
+  );
+}
+
+async function fetchWithRetry(url, init = {}) {
+  let lastError;
+  for (let attempt = 1; attempt <= FETCH_RETRIES; attempt++) {
+    try {
+      const response = await fetch(url, {
+        ...init,
+        headers: { ...REQUEST_HEADERS, ...(init.headers || {}) },
+        signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
+      });
+      if (!response.ok) throw new Error(`GET ${url} -> ${response.status}`);
+      return response;
+    } catch (error) {
+      lastError = error;
+      if (attempt === FETCH_RETRIES || !isRetryableFetchError(error)) throw error;
+      const waitMs = Math.min(30000, 1000 * 2 ** (attempt - 1));
+      const detail = error?.cause?.code || error?.code || error?.message || error;
+      console.warn(`  ! GET ${url} selhalo (${detail}), pokus ${attempt}/${FETCH_RETRIES}, čekám ${waitMs} ms...`);
+      await sleep(waitMs);
+    }
+  }
+  throw lastError;
+}
 
 export function escapeHtml(value) {
   return String(value).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
@@ -102,14 +143,12 @@ export function insertEntries(content, entries) {
 }
 
 async function fetchJson(url) {
-  const response = await fetch(url, { headers: REQUEST_HEADERS });
-  if (!response.ok) throw new Error(`GET ${url} -> ${response.status}`);
+  const response = await fetchWithRetry(url);
   return response.json();
 }
 
 async function downloadDocument(document, posted) {
-  const response = await fetch(document.url, { headers: REQUEST_HEADERS });
-  if (!response.ok) throw new Error(`GET ${document.url} -> ${response.status}`);
+  const response = await fetchWithRetry(document.url);
   const localUrl = archivePathFor(document, posted, response.headers.get("content-type") || "");
   const destination = path.join(ROOT, ...localUrl.split("/").filter(Boolean));
   await fs.mkdir(path.dirname(destination), { recursive: true });

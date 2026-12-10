@@ -57,7 +57,9 @@ const TYPES = {
 };
 
 const CHOLUPICE_RE = /cholupic/i;
-const REQUEST_DELAY_MS = 250;
+const REQUEST_DELAY_MS = 400;
+const FETCH_RETRIES = 5;
+const FETCH_TIMEOUT_MS = 45000;
 const BOT_GATE_RE = /Pro zobrazení požadované stránky/;
 const sessionCookies = new Map();
 
@@ -88,6 +90,18 @@ function withXpr(url) {
   return parsed.toString();
 }
 
+function isRetryableFetchError(error) {
+  const code = error?.cause?.code || error?.code || "";
+  const name = error?.name || "";
+  const message = String(error?.message || error);
+  return (
+    name === "TimeoutError" ||
+    name === "AbortError" ||
+    ["ETIMEDOUT", "ECONNRESET", "ECONNREFUSED", "EAI_AGAIN", "ENOTFOUND", "UND_ERR_CONNECT_TIMEOUT", "UND_ERR_HEADERS_TIMEOUT", "UND_ERR_BODY_TIMEOUT"].includes(code) ||
+    /fetch failed|aborted|timeout/i.test(message)
+  );
+}
+
 async function fetchOnce(url, referer) {
   const headers = {
     "User-Agent": USER_AGENT,
@@ -97,10 +111,28 @@ async function fetchOnce(url, referer) {
   const cookies = cookieHeader();
   if (cookies) headers.Cookie = cookies;
   if (referer) headers.Referer = referer;
-  const res = await fetch(url, { headers, redirect: "follow" });
-  storeCookies(res);
-  if (!res.ok) throw new Error(`GET ${url} -> ${res.status}`);
-  return Buffer.from(await res.arrayBuffer()).toString("utf8");
+
+  let lastError;
+  for (let attempt = 1; attempt <= FETCH_RETRIES; attempt++) {
+    try {
+      const res = await fetch(url, {
+        headers,
+        redirect: "follow",
+        signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
+      });
+      storeCookies(res);
+      if (!res.ok) throw new Error(`GET ${url} -> ${res.status}`);
+      return Buffer.from(await res.arrayBuffer()).toString("utf8");
+    } catch (error) {
+      lastError = error;
+      if (attempt === FETCH_RETRIES || !isRetryableFetchError(error)) throw error;
+      const waitMs = Math.min(30000, 1000 * 2 ** (attempt - 1));
+      const detail = error?.cause?.code || error?.code || error?.message || error;
+      console.warn(`  ! GET ${url} selhalo (${detail}), pokus ${attempt}/${FETCH_RETRIES}, čekám ${waitMs} ms...`);
+      await sleep(waitMs);
+    }
+  }
+  throw lastError;
 }
 
 async function fetchHtml(url) {
