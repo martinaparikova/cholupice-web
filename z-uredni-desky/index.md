@@ -11,8 +11,8 @@ permalink: /z-uredni-desky/
   {% include collection-controls.html %}
   <div class="collection-entries notice-board__entries" id="collection-entries">
     <!-- notice-board-entries -->
-    <article class="notice-card" id="navrh-oop-stanoveni-mistni-upravy-proozu-na-poz-kom-libusska-a-podchysska-v-praze-12-cholu-2026-12-16" data-entry data-years="2026" data-notice-id="https%3A%2F%2Fwww.praha12.cz%2Fnavrh-oop-stanoveni-mistni-upravy-proozu-na-poz-kom-libusska-a-podchysska-v-praze-12-cholupicich%2Fd-122170">
-      <h2 class="entry-heading"><a href="#navrh-oop-stanoveni-mistni-upravy-proozu-na-poz-kom-libusska-a-podchysska-v-praze-12-cholu-2026-12-16">Návrh OOP - stanovení místní úpravy proozu na poz. kom. Libušská a Podchýšská v Praze 12 - Cholupicích</a></h2>
+    <article class="notice-card" id="navrh-oop-stanoveni-mistni-upravy-provozu-na-poz-kom-libusska-a-podchysska-v-praze-12-chol-2026-12-16" data-entry data-years="2026" data-notice-id="https%3A%2F%2Fwww.praha12.cz%2Fnavrh-oop-stanoveni-mistni-upravy-proozu-na-poz-kom-libusska-a-podchysska-v-praze-12-cholupicich%2Fd-122170">
+      <h2 class="entry-heading"><a href="#navrh-oop-stanoveni-mistni-upravy-provozu-na-poz-kom-libusska-a-podchysska-v-praze-12-chol-2026-12-16">Návrh OOP - stanovení místní úpravy provozu na poz. kom. Libušská a Podchýšská v Praze 12 - Cholupicích</a></h2>
       <div class="notice-card__metadata"><span><strong>Vyvěšeno:</strong> 16.12.2026</span><span><strong>Plánované sejmutí:</strong> 30.1.2027</span><span><strong>Č. j.:</strong> P12 283577/2026 ODO</span></div>
       <p><a href="https://www.praha12.cz/navrh-oop-stanoveni-mistni-upravy-proozu-na-poz-kom-libusska-a-podchysska-v-praze-12-cholupicich/d-122170" target="_blank" rel="noopener">Zobrazit původní záznam na Praha 12</a></p>
       <h3>Přílohy uložené v archivu</h3><ul><li><a href="/assets/files/uredni-deska/2026/030-libusska-b4-e13-b24-tsk-122172.pdf">030) Libušská - B4 + E13 B24 - TSK.pdf</a></li><li><a href="/assets/files/uredni-deska/2026/libusska-podchysska-122171.pdf">Libušská, Podchýšská.pdf</a></li></ul>
