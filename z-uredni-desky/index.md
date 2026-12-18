@@ -11,6 +11,12 @@ permalink: /z-uredni-desky/
   {% include collection-controls.html %}
   <div class="collection-entries notice-board__entries" id="collection-entries">
     <!-- notice-board-entries -->
+    <article class="notice-card" id="jes-radove-rd-ul-licha-cholupice-2026-12-17" data-entry data-years="2026" data-notice-id="https%3A%2F%2Fwww.praha12.cz%2Fjes-radove-rd-ul-licha-cholupice%2Fd-122206">
+      <h2 class="entry-heading"><a href="#jes-radove-rd-ul-licha-cholupice-2026-12-17">JES-řadové RD ul. Lichá, Cholupice</a></h2>
+      <div class="notice-card__metadata"><span><strong>Vyvěšeno:</strong> 17.12.2026</span><span><strong>Plánované sejmutí:</strong> 1.1.2027</span><span><strong>Č. j.:</strong> P12 285964/2026 OŽP</span></div>
+      <p><a href="https://www.praha12.cz/jes-radove-rd-ul-licha-cholupice/d-122206" target="_blank" rel="noopener">Zobrazit původní záznam na Praha 12</a></p>
+      <h3>Přílohy uložené v archivu</h3><ul><li><a href="/assets/files/uredni-deska/2026/2026-272729-jes-anonym-122207.pdf">2026-272729 JES anonym.pdf</a></li></ul>
+    </article>
     <article class="notice-card" id="navrh-oop-stanoveni-mistni-upravy-provozu-na-poz-kom-libusska-a-podchysska-v-praze-12-chol-2026-12-16" data-entry data-years="2026" data-notice-id="https%3A%2F%2Fwww.praha12.cz%2Fnavrh-oop-stanoveni-mistni-upravy-proozu-na-poz-kom-libusska-a-podchysska-v-praze-12-cholupicich%2Fd-122170">
       <h2 class="entry-heading"><a href="#navrh-oop-stanoveni-mistni-upravy-provozu-na-poz-kom-libusska-a-podchysska-v-praze-12-chol-2026-12-16">Návrh OOP - stanovení místní úpravy provozu na poz. kom. Libušská a Podchýšská v Praze 12 - Cholupicích</a></h2>
       <div class="notice-card__metadata"><span><strong>Vyvěšeno:</strong> 16.12.2026</span><span><strong>Plánované sejmutí:</strong> 30.1.2027</span><span><strong>Č. j.:</strong> P12 283577/2026 ODO</span></div>
