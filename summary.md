@@ -1,17 +1,13 @@
 ## Denní aktualizace Cholupice
 
-- Datum: 2026-12-18 06:25 UTC
-- Běh: https://github.com/martinaparikova/cholupice-web/actions/runs/50239771842
+- Datum: 2026-12-19 06:23 UTC
+- Běh: https://github.com/martinaparikova/cholupice-web/actions/runs/50453968343
 
 ### Jednání Rady a Zastupitelstva
-  + 16.12.2026 (Rada): 2 položka/y s "Cholupice"
-Shrnutí doplněných záznamů:
-  Doplněné odkazy ke stávajícím bodům: 0
+- Nic nového
 
 ### Úřední deska
-Nalezeno 1 nových položek souvisejících s Cholupicemi.
-- 17.12.2026: JES-řadové RD ul. Lichá, Cholupice (1 příloh)
-Zapsáno 1 položek do z-uredni-desky/index.md.
+- Nic nového
 
 ### Odkazy na web
 - [Jednání Rady a Zastupitelstva](https://www.zitcholupice.cz/ze-zasedani-rady-a-zastupitelstva/)
