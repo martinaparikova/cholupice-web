@@ -9,6 +9,131 @@ wide: true
 
 <div data-collection=""><p class="collection-intro">Zprávy a oznámení od 1. ledna 2024, od nejnovějších. U dlouhodobých projektů zachováváme také původní plány; datum v textu nemusí znamenat datum dokončení.</p>{% include collection-controls.html %}
 <div class="updates collection-entries" id="collection-entries">
+  <article class="update-card update-card--alert" data-entry="" data-years="2026">
+    <h2 id="vypadek-pitne-vody-cholupice-2026-12" class="entry-heading"><a href="#vypadek-pitne-vody-cholupice-2026-12">Výpadek pitné vody v Cholupicích</a></h2>
+    <p>Od 18. 12. 2026 probíhá v Cholupicích havárie vodovodu. Pražské vodovody a kanalizace uvádějí místo zásahu Praha 12, Cholupice, Hrazanská. Předpokládané ukončení je 21. 12. 2026 ve 14:00. Uvedený čas je orientační a může se změnit.</p>
+    <p class="update-card__alert"><strong>Voda z vodovodu teď není pitná.</strong> Po dobu proplachování vodovodní sítě ji používejte jen jako užitkovou. Náhradní zásobování pitnou vodou je zajištěno voznicemi v Cholupicích a okolí. Až bude možné vodu znovu pít, provozovatel to oznámí.</p>
+    <p>Výpadek se podle PVK týká 49 ulic v Cholupicích a okolí, včetně uvedených čísel popisných. Pokud zjistíte, že je pitná voda z cisterny vyčerpaná, volejte Pražské vodovody a kanalizace na <a href="tel:+420840111112">840 111 112</a>. Aktuální stav havárie sledujte v <a href="https://www.pvk.cz/aktuality/havarie/" target="_blank" rel="noopener">přehledu havárií PVK<span class="visually-hidden"> (otevře se v nové kartě)</span></a>.</p>
+    <details class="outage-list outage-list--streets" data-filter-list data-count-label="Ulic v seznamu" data-found-label="Nalezené ulice">
+      <summary>Zasažené ulice a čísla popisná (49)</summary>
+      <div class="outage-list__tools" data-filter-tools hidden>
+        <label for="address-search">Hledat ulici nebo číslo</label>
+        <input id="address-search" type="search" autocomplete="off" placeholder="Například Podchýšská nebo 62…" aria-controls="affected-addresses">
+        <p class="outage-list__status" data-filter-status role="status" aria-live="polite">Ulic v seznamu: 49.</p>
+      </div>
+      <ul id="affected-addresses">
+        <li data-filter-item><strong class="outage-list__street">Boješická</strong><span class="outage-list__numbers">40, 46, 47, 49, 53, 55, 56, 58, 60, 64, 66, 68, 72, 83, 104, 215</span></li>
+        <li data-filter-item><strong class="outage-list__street">Branišovská</strong><span class="outage-list__numbers">5, 20, 50, 55, 76, 82, 87, 89, 112, 143, 186/24, 187/16, 192/14, 193/26, 195/31, 233/43, 246/8, 251/12, 263/23</span></li>
+        <li data-filter-item><strong class="outage-list__street">Brtecká</strong><span class="outage-list__numbers">84, E112, E138, E142</span></li>
+        <li data-filter-item><strong class="outage-list__street">Hájíčkova</strong><span class="outage-list__numbers">1, 61, 111, 129, 206/15, 237/6, E35, E39, E106, E107</span></li>
+        <li data-filter-item><strong class="outage-list__street">Hlavatecká</strong><span class="outage-list__numbers">222/2, 234/3, 236/4, 239/5, 242/1, 250/11, 251/9, 252/7, parc. 370/288</span></li>
+        <li data-filter-item><strong class="outage-list__street">Hospodářská</strong><span class="outage-list__numbers">138, 139, 140, 141, 142, 151, 162, 163, 164, 165, 166, 167, 168, 169, 175/27, 218/15, 221/18, 232/5, 239/9</span></li>
+        <li data-filter-item><strong class="outage-list__street">Hrachovská</strong><span class="outage-list__numbers">113, 123, 245, 249, 255, E119</span></li>
+        <li data-filter-item><strong class="outage-list__street">Hrazanská</strong><span class="outage-list__numbers">35, 61, 63, 91, 128, 275, parc. 160/1</span></li>
+        <li data-filter-item><strong class="outage-list__street">K Břečkám</strong><span class="outage-list__numbers">26, 28, 29, 30, 32, 34, 65, 74, 108, 110, 116, 255, 273</span></li>
+        <li data-filter-item><strong class="outage-list__street">K Dýmači</strong><span class="outage-list__numbers">16, 17, 19, 27, 69, 125, 274, parc. 19/1, parc. 25, parc. 33/1</span></li>
+        <li data-filter-item><strong class="outage-list__street">K Hradišti</strong><span class="outage-list__numbers">66, 97, 105/13, 109, 114, 136, 137, 155/9, 219/5, E29</span></li>
+        <li data-filter-item><strong class="outage-list__street">K výboru</strong><span class="outage-list__numbers">2, 8, 12, 29, 40, 42, 43, 44, 77, 99, 107, 229/15, 268/11, 272/9, parc. 410</span></li>
+        <li data-filter-item><strong class="outage-list__street">K Závorám</strong><span class="outage-list__numbers">94, 116, 117, 126/15, 144, 146, 170, 171, 183/9, 215/1, 243, E120, parc. 774/1</span></li>
+        <li data-filter-item><strong class="outage-list__street">Ke Kálku</strong><span class="outage-list__numbers">31, 36, 37, 42, 81, 86, 103, 107, 141, 219, 244, 268, parc. 66, parc. 234/3, parc. 234/4, parc. 329/7</span></li>
+        <li data-filter-item><strong class="outage-list__street">Ke křížku</strong><span class="outage-list__numbers">48, 92, 93, 94, 95, 98, 99, 112/21, 119</span></li>
+        <li data-filter-item><strong class="outage-list__street">Ke Spálence</strong><span class="outage-list__numbers">45, 49, 52, 58, 59, 60, 65, 67, 70, 71, 72, 73, 75, 96, 125, 160, 179/4, 180/18, 185/6, 191/3, 209/16, 210/8, 213/14, 217/8a, 223/2, 235, 241/15, 250/19, 254/12, 275, E37, E102, E104</span></li>
+        <li data-filter-item><strong class="outage-list__street">Ke starému hřišti</strong><span class="outage-list__numbers">17, 18, 19, 22/5, 23, 24, 25, 26, 177/70, 285, E189</span></li>
+        <li data-filter-item><strong class="outage-list__street">Ke Zbraslavi</strong><span class="outage-list__numbers">130/3, 154, 157, 172, 173, 207/12, 226/4, 265/16, 273/3a, E181, E182, E185, E187</span></li>
+        <li data-filter-item><strong class="outage-list__street">Keltská</strong><span class="outage-list__numbers">13, 21, 31, 32, 38, 41, 46, 51, 53, 62, 68/8, 85, 91, 118, 208/10, 279, 281, parc. 460</span></li>
+        <li data-filter-item><strong class="outage-list__street">Kestřanská</strong><span class="outage-list__numbers">133, 134, 140/4,6,8,10, 230/1, 240/5, 254/3, 264/15</span></li>
+        <li data-filter-item><strong class="outage-list__street">Lhenická</strong><span class="outage-list__numbers">145/4, 146/18, 149/6, 152/20, 153/16, 154/14, 155/12, 156/10, 170/8, 187/27, 188/29, 189/31, 190/33, 191/35, 192/37, 195/17, 196/19, 197/21, 198/23, 199/25, 202/1, 203/3, 204/5, 205/7, 206/9, 207/11, 208/13, 209/15, 211/28, 231/26, 238/2, 241/30, 253/22</span></li>
+        <li data-filter-item><strong class="outage-list__street">Lhotická</strong><span class="outage-list__numbers">300/9, 301/10, 308/14</span></li>
+        <li data-filter-item><strong class="outage-list__street">Lichá</strong><span class="outage-list__numbers">24, 38, 39, 41, 43, 44, 50, 51, 52, 54, 57, 77, 118, 124, 135</span></li>
+        <li data-filter-item><strong class="outage-list__street">Maletická</strong><span class="outage-list__numbers">214/8, 223/7, 243/1, 278/3</span></li>
+        <li data-filter-item><strong class="outage-list__street">Maličká</strong><span class="outage-list__numbers">128, 231/5, E140</span></li>
+        <li data-filter-item><strong class="outage-list__street">Mezi chatami</strong><span class="outage-list__numbers">205/6, 294, E143, E145, E146, E147/12, E148, E149, E151, E152, E153</span></li>
+        <li data-filter-item><strong class="outage-list__street">Na Stráňkách</strong><span class="outage-list__numbers">11, 21, 48, 74, 79, 81, 90, 93, 98, 100/50, 102, 122, 131, 132, 133/43, 134, 135, 156, 181/44, 190/3, 204/16, 214/27, 216/5, 220/1, 224/29, 225/21, 227/15, 230/48, 242/33, 244/43, 296, E22, E132/22, E133, E134, E136, E137, E177, E178, parc. 708</span></li>
+        <li data-filter-item><strong class="outage-list__street">Na Šancích</strong><span class="outage-list__numbers">86, 178/39, 202/1, 211/57, 212/5, 253/59, 293, E32, E33, E110, E114, E156, E158, E159, E160, E161, E162, E163, E164, E165, E173</span></li>
+        <li data-filter-item><strong class="outage-list__street">Nad šancemi</strong><span class="outage-list__numbers">184/1</span></li>
+        <li data-filter-item><strong class="outage-list__street">Nad Zbraslaví</strong><span class="outage-list__numbers">27, 30, 34, 35, 39, 47, 119, E191</span></li>
+        <li data-filter-item><strong class="outage-list__street">náměstí Antonína Pecáka</strong><span class="outage-list__numbers">7, 9, 10, 11, 37/1, 103, 247</span></li>
+        <li data-filter-item><strong class="outage-list__street">Nickerleho</strong><span class="outage-list__numbers">16, 80, 83, 124, 158, 159, 203/1, 222/10</span></li>
+        <li data-filter-item><strong class="outage-list__street">Pod Čihadlem</strong><span class="outage-list__numbers">106, 108, 110, 115, 127, 150, 152, 174/16, 228/15, 236/10, 248/20, 257/27, 258/6, 260/17, E7, E13, E16, E122, E123, E124, E125, E126, parc. 648/2</span></li>
+        <li data-filter-item><strong class="outage-list__street">Podchýšská</strong><span class="outage-list__numbers">2, 3, 4, 5, 6, 11, 12, 13, 21, 33, 102, 109, 129, 185, 224, 257, parc. 22/26</span></li>
+        <li data-filter-item><strong class="outage-list__street">Polovnická</strong><span class="outage-list__numbers">194/8, 274/3, 276/10, 283/5, E167, E168, parc. 494/5</span></li>
+        <li data-filter-item><strong class="outage-list__street">Ražická</strong><span class="outage-list__numbers">1, 14, 22, 45, 62, 83, 88, 90, 96, 97, 115/3, 121, 130/3a, 213/5</span></li>
+        <li data-filter-item><strong class="outage-list__street">Rekreační</strong><span class="outage-list__numbers">E183, E193, E194, E195, E196, E197, E198, E199, E200, E201</span></li>
+        <li data-filter-item><strong class="outage-list__street">Starý lis</strong><span class="outage-list__numbers">1a, 37, 39, 49, 92, 95, 104, 120, 149, 176/18, 259/6, 261, 266, 269/8, 270, 271/7, 277/3, 286, 290, č.ev.98, E43, E44, E45, E46/1b, E48, E49, E50, E57, E89, E93, E95, E97, E99, E100, E202, E204, parc. 142/2, parc. 257, parc. 262, parc. 273, parc. 285/2, parc. 296/2, parc. 369, parc. 396/23</span></li>
+        <li data-filter-item><strong class="outage-list__street">Třebanická</strong><span class="outage-list__numbers">175/2, 176/4, 177/6, 178/8, 179/10, 180/12, 181/14, 182/16, 183/11, 184/9, 225/1, 226/3, 227/5, 233/7</span></li>
+        <li data-filter-item><strong class="outage-list__street">Třísovská</strong><span class="outage-list__numbers">302/18, 303/12, 304/16, 306/1, 307/8</span></li>
+        <li data-filter-item><strong class="outage-list__street">U Čihadel</strong><span class="outage-list__numbers">200/1</span></li>
+        <li data-filter-item><strong class="outage-list__street">U olšiček</strong><span class="outage-list__numbers">188/4, 189/2</span></li>
+        <li data-filter-item><strong class="outage-list__street">U Poustek</strong><span class="outage-list__numbers">7, 8, 9, 10</span></li>
+        <li data-filter-item><strong class="outage-list__street">Ve vratech</strong><span class="outage-list__numbers">252/11, E128, E129, E130, E131</span></li>
+        <li data-filter-item><strong class="outage-list__street">Vítějovská</strong><span class="outage-list__numbers">15, 193/1, 194/3, 217/9, 220/5, 228/12, 245/2, 246/4, 247/6, 248/8, 249/10, parc. 370/270</span></li>
+        <li data-filter-item><strong class="outage-list__street">Vojslavická</strong><span class="outage-list__numbers">138, 142, 144, 210, 218, 221, 229, 232</span></li>
+        <li data-filter-item><strong class="outage-list__street">Votrubova</strong><span class="outage-list__numbers">3, 33, 56, 64, 69, 88, 153, 161</span></li>
+        <li data-filter-item><strong class="outage-list__street">Zahrádkářská</strong><span class="outage-list__numbers">262, 267, 278, 282, 289, 291, E53, E54, E55, E62, E63, E69, E73, E205, parc. 347, parc. 373, parc. 379, parc. 391, parc. 393</span></li>
+        <li data-filter-item><strong class="outage-list__street">Zálužická</strong><span class="outage-list__numbers">147/24, 148/26, 150/5, 151/7, 157/13, 158/15, 159/2, 160/4, 161/6, 162/8, 163/10, 164/12, 165/14, 166/16, 167/18, 168/20, 169/22, 171/30, 173/28, 174/17, 200/1, 201/3</span></li>
+      </ul>
+      <p data-filter-empty hidden>Této ulici ani číslu neodpovídá žádná zasažená adresa. Zkuste kratší název, například Ražická, nebo jen číslo.</p>
+      <p class="outage-list__note">Seznam je podle přehledu výluk PVK k 19. 12. 2026. U některých záznamů PVK uvádí evidenční čísla nebo parcely.</p>
+    </details>
+    <figure class="update-card__map">
+      <a class="image-link" href="{{ '/assets/images/mapa-voznice-voda-cholupice-2026-12-19.jpg' | relative_url }}" aria-label="Zvětšit obrázek: Mapa Cholupic s vyznačenými voznicemi náhradního zásobování pitnou vodou. Červeně je vyznačena zasažená oblast, modré ikony ukazují přistavené cisterny."><img loading="lazy" width="1024" height="832" src="{{ '/assets/images/optimized/2118ca9ddf5d8d4c-320.webp' | relative_url }}" alt="Mapa Cholupic s vyznačenými voznicemi náhradního zásobování pitnou vodou. Červeně je vyznačena zasažená oblast, modré ikony ukazují přistavené cisterny." decoding="async" srcset="{{ '/assets/images/optimized/2118ca9ddf5d8d4c-320.webp' | relative_url }} 320w, {{ '/assets/images/optimized/2118ca9ddf5d8d4c-640.webp' | relative_url }} 640w, {{ '/assets/images/optimized/2118ca9ddf5d8d4c-1024.webp' | relative_url }} 1024w" sizes="(max-width: 36rem) calc(100vw - 4rem), 32rem"></a>
+      <figcaption>Mapa přistavených voznic v Cholupicích podle PVK, stav z 19. 12. 2026. Klepnutím mapu zvětšíte.</figcaption>
+    </figure>
+    <details class="outage-list outage-list--cisterns" data-filter-list data-count-label="Cisteren v seznamu" data-found-label="Nalezené cisterny">
+      <summary>Seznam 31 cisteren s pitnou vodou</summary>
+      <div class="outage-list__tools" data-filter-tools hidden>
+        <label for="cistern-search">Hledat cisternu podle ulice</label>
+        <input id="cistern-search" type="search" autocomplete="off" placeholder="Například Podchýšská…" aria-controls="cistern-locations">
+        <p class="outage-list__status" data-filter-status role="status" aria-live="polite">Cisteren v seznamu: 31.</p>
+      </div>
+      <ul id="cistern-locations">
+        <li data-filter-item><span class="outage-list__place">Branišovská / K Závorám</span><span class="outage-list__state">Na místě</span></li>
+        <li data-filter-item><span class="outage-list__place">Branišovská / Na Stráňkách</span><span class="outage-list__state">Na místě</span></li>
+        <li data-filter-item><span class="outage-list__place">Branišovská / Pod Březinou</span><span class="outage-list__state">Na místě</span></li>
+        <li data-filter-item><span class="outage-list__place">Branišovská / Pod Čihadlem</span><span class="outage-list__state">Na místě</span></li>
+        <li data-filter-item><span class="outage-list__place">Hlavatecká / Třebanická</span><span class="outage-list__state">Na místě</span></li>
+        <li data-filter-item><span class="outage-list__place">Hrazanská / náměstí Antonína Pecáka</span><span class="outage-list__state">Na místě</span></li>
+        <li data-filter-item><span class="outage-list__place">K Břečkám 277</span><span class="outage-list__state">Na místě</span></li>
+        <li data-filter-item><span class="outage-list__place">K výboru 8, MŠ</span><span class="outage-list__state">Na místě</span></li>
+        <li data-filter-item><span class="outage-list__place">Ke křížku / Ražická</span><span class="outage-list__state">Na místě</span></li>
+        <li data-filter-item><span class="outage-list__place">Keltská / U olšiček</span><span class="outage-list__state">Na místě</span></li>
+        <li data-filter-item><span class="outage-list__place">Keltská 62</span><span class="outage-list__state">Na místě</span></li>
+        <li data-filter-item><span class="outage-list__place">Kestřanská 140/8</span><span class="outage-list__state">Na místě</span></li>
+        <li data-filter-item><span class="outage-list__place">Lichá / Ražická</span><span class="outage-list__state">Na místě</span></li>
+        <li data-filter-item><span class="outage-list__place">Na Stráňkách / Brtecká</span><span class="outage-list__state">Na místě</span></li>
+        <li data-filter-item><span class="outage-list__place">Na Stráňkách / Hrachovská</span><span class="outage-list__state">Na místě</span></li>
+        <li data-filter-item><span class="outage-list__place">Na Stráňkách / K Hradišti</span><span class="outage-list__state">Na místě</span></li>
+        <li data-filter-item><span class="outage-list__place">Na Stráňkách / K Závorám</span><span class="outage-list__state">Na místě</span></li>
+        <li data-filter-item><span class="outage-list__place">Na Šancích / Brtecká</span><span class="outage-list__state">Na místě</span></li>
+        <li data-filter-item><span class="outage-list__place">Nad Zbraslaví / Rekreační</span><span class="outage-list__state">Na místě</span></li>
+        <li data-filter-item><span class="outage-list__place">Pod Čihadlem / K Závorám</span><span class="outage-list__state">Na místě</span></li>
+        <li data-filter-item><span class="outage-list__place">Podchýšská / K Dýmači</span><span class="outage-list__state">Na místě</span></li>
+        <li data-filter-item><span class="outage-list__place">Podchýšská / U Poustek</span><span class="outage-list__state">Na místě</span></li>
+        <li data-filter-item><span class="outage-list__place">Starý lis / Zahrádkářská</span><span class="outage-list__state">Na místě</span></li>
+        <li data-filter-item data-cistern-pending><span class="outage-list__place">Starý lis / Zahrádkářská</span><span class="outage-list__state">Zatím nepřistaveno</span></li>
+        <li data-filter-item><span class="outage-list__place">Třísovská / Ke Spálence</span><span class="outage-list__state">Na místě</span></li>
+        <li data-filter-item><span class="outage-list__place">Třísovská / Lhotická</span><span class="outage-list__state">Na místě</span></li>
+        <li data-filter-item><span class="outage-list__place">U Čihadel 200/1</span><span class="outage-list__state">Na místě</span></li>
+        <li data-filter-item><span class="outage-list__place">Vítějovská / Lhenická</span><span class="outage-list__state">Na místě</span></li>
+        <li data-filter-item><span class="outage-list__place">Vojslavická 144</span><span class="outage-list__state">Na místě</span></li>
+        <li data-filter-item><span class="outage-list__place">Zálužická / Lhenická</span><span class="outage-list__state">Na místě</span></li>
+        <li data-filter-item><span class="outage-list__place">Zálužická / Maletická</span><span class="outage-list__state">Na místě</span></li>
+      </ul>
+      <p data-filter-empty hidden>Této ulici neodpovídá žádná cisterna. Zkuste kratší název, například Ražická nebo Keltská.</p>
+      <p class="outage-list__note">Seznam je podle údajů PVK k 19. 12. 2026. Jedna voznice na adrese Starý lis / Zahrádkářská v té době ještě nebyla potvrzena jako přistavená.</p>
+    </details>
+  </article>
+
+  <article class="update-card" data-entry="" data-years="2026">
+    <h2 id="uredni-deska-licha-2026-12-17" class="entry-heading"><a href="#uredni-deska-licha-2026-12-17">Úřední deska: řadové domy v ulici Lichá</a></h2>
+    <p>Dne 17. prosince 2026 bylo na úřední desce MČ Praha 12 zveřejněno souhlasné jednotné environmentální stanovisko k záměru řadových rodinných domů v ulici Lichá v Cholupicích, na nároží s Hrazanskou. Záměr počítá se třemi dvoupodlažními domy na místě stávajícího neobydleného domu č. p. 54. <a href="{{ '/z-uredni-desky/#jes-radove-rd-ul-licha-cholupice-2026-12-17' | relative_url }}">Zobrazit záznam a archivovanou přílohu</a>.</p>
+  </article>
+
+  <article class="update-card" data-entry="" data-years="2026">
+    <h2 id="uredni-deska-libusska-podchysska-2026-12-16" class="entry-heading"><a href="#uredni-deska-libusska-podchysska-2026-12-16">Úřední deska: úprava provozu na Libušské a Podchýšské</a></h2>
+    <p>Dne 16. prosince 2026 byl na úřední desce MČ Praha 12 zveřejněn návrh opatření obecné povahy ke stanovení místní úpravy provozu na ulicích Libušská a Podchýšská v Cholupicích. Návrh sjednocuje dopravní značení a upravuje omezení vjezdu nákladních vozidel. Připomínky a námitky lze podat do 30 dnů ode dne zveřejnění. <a href="{{ '/z-uredni-desky/#navrh-oop-stanoveni-mistni-upravy-provozu-na-poz-kom-libusska-a-podchysska-v-praze-12-chol-2026-12-16' | relative_url }}">Zobrazit záznam a archivované přílohy</a>.</p>
+  </article>
+
   <article class="update-card" data-entry="" data-years="2026">
     <h2 id="ustavujici-zasedani-zastupitelstva-prahy-12-2026-11-18" class="entry-heading"><a href="#ustavujici-zasedani-zastupitelstva-prahy-12-2026-11-18">Ustavující zasedání Zastupitelstva MČ Praha 12</a></h2>
     <p>1. ustavující zasedání Zastupitelstva městské části Praha 12 se koná ve středu 18. listopadu 2026 od 17:00 v sále v přízemí Úřadu městské části Praha 12, Generála Šišky 2375/6, Praha 4–Modřany. Zasedání je veřejné. <a href="https://www.praha12.cz/pozvanka-na-1-ustavujici-zasedani-zastupitelstva-mestske-casti-praha-12/d-121748" target="_blank" rel="noopener">Zobrazit pozvánku na webu MČ Praha 12</a>.</p>

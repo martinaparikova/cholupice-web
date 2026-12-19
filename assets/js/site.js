@@ -82,6 +82,52 @@
     restore();
   });
 
+  document.querySelectorAll("[data-filter-list]").forEach((list) => {
+    const tools = list.querySelector("[data-filter-tools]");
+    const search = tools.querySelector('input[type="search"]');
+    const items = [...list.querySelectorAll("[data-filter-item]")];
+    const status = list.querySelector("[data-filter-status]");
+    const empty = list.querySelector("[data-filter-empty]");
+    tools.hidden = false;
+    items.forEach((item) => {
+      const numbers = item.querySelector(".outage-list__numbers");
+      if (numbers) item.dataset.numbers = numbers.textContent;
+    });
+    const numberMatches = (part, query) => {
+      const value = normalize(part);
+      if (!/^e?\d+[a-z]?(\/\d+[a-z]?)?$/.test(query)) return value.includes(query);
+      return value.split(/[^0-9a-z/]+/).filter(Boolean).some((token) => (
+        token === query || token.startsWith(`${query}/`) || token === `e${query}`
+      ));
+    };
+    const apply = () => {
+      const query = normalize(search.value.trim());
+      let count = 0;
+      items.forEach((item) => {
+        const street = item.querySelector(".outage-list__street");
+        const numbers = item.querySelector(".outage-list__numbers");
+        const streetMatch = Boolean(street && query && normalize(street.textContent).includes(query));
+        const matchedNumbers = numbers && item.dataset.numbers
+          ? item.dataset.numbers.split(", ").filter((part) => numberMatches(part, query))
+          : [];
+        const matches = !query || streetMatch || (numbers
+          ? matchedNumbers.length > 0
+          : normalize(item.textContent).includes(query));
+        item.hidden = !matches;
+        if (matches) count++;
+        if (numbers && item.dataset.numbers) {
+          numbers.textContent = !query || streetMatch ? item.dataset.numbers : matchedNumbers.join(", ");
+        }
+      });
+      status.textContent = query
+        ? `${list.dataset.foundLabel}: ${count} z ${items.length}.`
+        : `${list.dataset.countLabel}: ${items.length}.`;
+      empty.hidden = count !== 0;
+    };
+    search.addEventListener("input", apply);
+    apply();
+  });
+
   const meetings = document.querySelector(".meetings-filter");
   if (meetings) {
     const groups = [...document.querySelectorAll("[data-meeting-group]")];

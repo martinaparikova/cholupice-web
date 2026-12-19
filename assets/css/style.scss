@@ -950,7 +950,93 @@ th, td {
 .entry-heading a { color: inherit; text-decoration: none; }
 .entry-heading a:hover { text-decoration: underline; }
 
+.update-card--alert { border-top: 4px solid #8a4b08; }
+.update-card__alert {
+  max-width: none;
+  padding: 0.9rem 1rem;
+  background: #fff4d6;
+  border-left: 4px solid #8a4b08;
+}
+.page__inner .update-card__map {
+  display: block;
+  width: 100%;
+  max-width: 32rem;
+  margin: 1rem 0 0;
+}
+.page__inner .update-card__map .image-link,
+.page__inner .update-card__map img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+}
+.outage-list {
+  margin: 0.75rem 0 0;
+  background: #fff;
+  border: 1px solid var(--line);
+}
+.outage-list summary {
+  cursor: pointer;
+  min-height: 40px;
+  padding: 0.5rem 0.75rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+.outage-list__tools { padding: 0 0.75rem 0.55rem; }
+.outage-list__tools label {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+.outage-list__tools input {
+  width: 100%;
+  min-height: 40px;
+  border: 1px solid var(--forest-2);
+  border-radius: var(--radius);
+  padding: 0.35rem 0.6rem;
+  color: var(--ink);
+  background: #fff;
+}
+.outage-list__status,
+.outage-list__note { margin: 0.35rem 0 0; font-size: 0.82rem; }
+.outage-list ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 16rem;
+  overflow: auto;
+  border-top: 1px solid var(--line);
+}
+.outage-list li {
+  margin: 0;
+  padding: 0.32rem 0.75rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.92rem;
+  line-height: 1.35;
+}
+.outage-list li:first-child { border-top: 0; }
+.outage-list--cisterns li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 0.15rem 0.75rem;
+}
+.outage-list--streets li {
+  display: grid;
+  grid-template-columns: minmax(7.5rem, 11rem) minmax(0, 1fr);
+  gap: 0.15rem 0.75rem;
+}
+.outage-list__street,
+.outage-list__place { font-weight: 600; }
+.outage-list__numbers { color: var(--ink); }
+.outage-list__state { color: var(--forest-2); text-align: right; }
+.outage-list [data-cistern-pending] .outage-list__state { color: #8a4b08; }
+.outage-list [data-filter-empty] { margin: 0; padding: 0.55rem 0.75rem 0.7rem; }
+.outage-list__note { padding: 0 0.75rem 0.65rem; }
+
 @media (max-width: 42rem) {
+  .outage-list--streets li { grid-template-columns: 1fr; }
   .page-hero {
     min-height: 6rem;
     padding: 1.5rem 1.25rem;
