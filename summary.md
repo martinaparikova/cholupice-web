@@ -1,7 +1,7 @@
 ## Denní aktualizace Cholupice
 
-- Datum: 2026-12-20 06:24 UTC
-- Běh: https://github.com/martinaparikova/cholupice-web/actions/runs/50590918249
+- Datum: 2026-12-21 06:33 UTC
+- Běh: https://github.com/martinaparikova/cholupice-web/actions/runs/50743809681
 
 ### Jednání Rady a Zastupitelstva
 - Nic nového
