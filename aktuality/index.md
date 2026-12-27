@@ -9,11 +9,11 @@ wide: true
 
 <div data-collection=""><p class="collection-intro">Zprávy a oznámení od 1. ledna 2024, od nejnovějších. U dlouhodobých projektů zachováváme také původní plány; datum v textu nemusí znamenat datum dokončení.</p>{% include collection-controls.html %}
 <div class="updates collection-entries" id="collection-entries">
-  <article class="update-card update-card--alert" data-entry="" data-years="2026">
-    <h2 id="vypadek-pitne-vody-cholupice-2026-12" class="entry-heading"><a href="#vypadek-pitne-vody-cholupice-2026-12">Výpadek pitné vody v Cholupicích</a></h2>
-    <p>Od 18. 12. 2026 probíhá v Cholupicích havárie vodovodu. Pražské vodovody a kanalizace uvádějí místo zásahu Praha 12, Cholupice, Hrazanská. Předpokládané ukončení je 21. 12. 2026 ve 14:00. Uvedený čas je orientační a může se změnit.</p>
-    <p class="update-card__alert"><strong>Voda z vodovodu teď není pitná.</strong> Po dobu proplachování vodovodní sítě ji používejte jen jako užitkovou. Náhradní zásobování pitnou vodou je zajištěno voznicemi v Cholupicích a okolí. Až bude možné vodu znovu pít, provozovatel to oznámí.</p>
-    <p>Výpadek se podle PVK týká 49 ulic v Cholupicích a okolí, včetně uvedených čísel popisných. Pokud zjistíte, že je pitná voda z cisterny vyčerpaná, volejte Pražské vodovody a kanalizace na <a href="tel:+420840111112">840 111 112</a>. Aktuální stav havárie sledujte v <a href="https://www.pvk.cz/aktuality/havarie/" target="_blank" rel="noopener">přehledu havárií PVK<span class="visually-hidden"> (otevře se v nové kartě)</span></a>.</p>
+  <article class="update-card" data-entry="" data-years="2026">
+    <h2 id="vypadek-pitne-vody-cholupice-2026-12" class="entry-heading"><a href="#vypadek-pitne-vody-cholupice-2026-12">Havárie vodovodu v Cholupicích skončila</a></h2>
+    <p>Havárie vodovodu v Cholupicích skončila v pondělí 21. 12. 2026 dopoledne. Pražské vodovody a kanalizace ji už mezi řešenými haváriemi neuvádějí.</p>
+    <p>Havárie začala 18. 12. 2026. Místo zásahu bylo Praha 12, Cholupice, Hrazanská. Po dobu proplachování vodovodní sítě nebyla voda z vodovodu pitná a náhradní zásobování zajišťovaly cisterny v Cholupicích a okolí. Po obnovení dodávky může být voda krátce zakalená nebo vzduchovat; v takovém případě ji nechte chvíli odtéct. Pokud zákal přetrvá, volejte PVK na <a href="tel:+420840111112">840 111 112</a>.</p>
+    <p>Výpadek se podle PVK týkal 49 ulic v Cholupicích a okolí, včetně uvedených čísel popisných. Seznamy, mapa a cisterny níže zachycují stav během havárie k 19. 12. 2026. Aktuální přehled havárií je na webu <a href="https://www.pvk.cz/aktuality/havarie/" target="_blank" rel="noopener">PVK<span class="visually-hidden"> (otevře se v nové kartě)</span></a>.</p>
     <details class="outage-list outage-list--streets" data-filter-list data-count-label="Ulic v seznamu" data-found-label="Nalezené ulice">
       <summary>Zasažené ulice a čísla popisná (49)</summary>
       <div class="outage-list__tools" data-filter-tools hidden>
@@ -73,11 +73,11 @@ wide: true
         <li data-filter-item><strong class="outage-list__street">Zálužická</strong><span class="outage-list__numbers">147/24, 148/26, 150/5, 151/7, 157/13, 158/15, 159/2, 160/4, 161/6, 162/8, 163/10, 164/12, 165/14, 166/16, 167/18, 168/20, 169/22, 171/30, 173/28, 174/17, 200/1, 201/3</span></li>
       </ul>
       <p data-filter-empty hidden>Této ulici ani číslu neodpovídá žádná zasažená adresa. Zkuste kratší název, například Ražická, nebo jen číslo.</p>
-      <p class="outage-list__note">Seznam je podle přehledu výluk PVK k 19. 12. 2026. U některých záznamů PVK uvádí evidenční čísla nebo parcely.</p>
+      <p class="outage-list__note">Seznam zachycuje zasažené adresy během havárie podle přehledu výluk PVK k 19. 12. 2026. U některých záznamů PVK uvádí evidenční čísla nebo parcely.</p>
     </details>
     <figure class="update-card__map">
       <a class="image-link" href="{{ '/assets/images/mapa-voznice-voda-cholupice-2026-12-19.jpg' | relative_url }}" aria-label="Zvětšit obrázek: Mapa Cholupic s vyznačenými voznicemi náhradního zásobování pitnou vodou. Červeně je vyznačena zasažená oblast, modré ikony ukazují přistavené cisterny."><img loading="lazy" width="1024" height="832" src="{{ '/assets/images/optimized/2118ca9ddf5d8d4c-320.webp' | relative_url }}" alt="Mapa Cholupic s vyznačenými voznicemi náhradního zásobování pitnou vodou. Červeně je vyznačena zasažená oblast, modré ikony ukazují přistavené cisterny." decoding="async" srcset="{{ '/assets/images/optimized/2118ca9ddf5d8d4c-320.webp' | relative_url }} 320w, {{ '/assets/images/optimized/2118ca9ddf5d8d4c-640.webp' | relative_url }} 640w, {{ '/assets/images/optimized/2118ca9ddf5d8d4c-1024.webp' | relative_url }} 1024w" sizes="(max-width: 36rem) calc(100vw - 4rem), 32rem"></a>
-      <figcaption>Mapa přistavených voznic v Cholupicích podle PVK, stav z 19. 12. 2026. Klepnutím mapu zvětšíte.</figcaption>
+      <figcaption>Mapa voznic v Cholupicích během havárie podle PVK, stav z 19. 12. 2026. Klepnutím mapu zvětšíte.</figcaption>
     </figure>
     <details class="outage-list outage-list--cisterns" data-filter-list data-count-label="Cisteren v seznamu" data-found-label="Nalezené cisterny">
       <summary>Seznam 31 cisteren s pitnou vodou</summary>
@@ -120,7 +120,7 @@ wide: true
         <li data-filter-item><span class="outage-list__place">Zálužická / Maletická</span><span class="outage-list__state">Na místě</span></li>
       </ul>
       <p data-filter-empty hidden>Této ulici neodpovídá žádná cisterna. Zkuste kratší název, například Ražická nebo Keltská.</p>
-      <p class="outage-list__note">Seznam je podle údajů PVK k 19. 12. 2026. Jedna voznice na adrese Starý lis / Zahrádkářská v té době ještě nebyla potvrzena jako přistavená.</p>
+      <p class="outage-list__note">Seznam zachycuje cisterny během havárie podle údajů PVK k 19. 12. 2026. Jedna voznice na adrese Starý lis / Zahrádkářská v té době ještě nebyla potvrzena jako přistavená.</p>
     </details>
   </article>
 
