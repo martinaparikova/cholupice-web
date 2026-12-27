@@ -180,7 +180,7 @@ Skript:
    „Dolnocholupická“/„Hornocholupická“) a okolí,
 4. nalezené body doplní na stránku (nejnovější nahoře), podle potřeby založí i nový
    rok ve filtru nahoře. Název bodu je přímým odkazem na veřejný dokument Prahy 12,
-   který se otevře v nové záložce.
+   který se otevře v nové záložce. Z PDF se zároveň doplní krátký rozklikávací souhrn.
 
 Skript ve výchozím stavu čte jen volební období 2026–2030
 ([Rada ds-1927](https://www.praha12.cz/volebni%2Dobdobi%2D2026%2D2030/ds-1927/archiv=0),
@@ -219,7 +219,10 @@ Skript vybírá názvy s výrazy „Cholupic…“ a vybranými místními názv
 Ražická, K Dýmači, Podchýšská, Kestřanská nebo Mokřadní). Nezařazuje položky pouze
 podle obecné zmínky Praha 12 nebo Modřany. Nové karty přidává na začátek stránky,
 ukládá přílohy do `assets/files/uredni-deska/<rok>/` a již archivované položky znovu
-nepřidává. Před publikací spusťte `npm test`, `jekyll build` a `npm run check:site`.
+nepřidává. Z archivovaného PDF doplní krátký rozklikávací souhrn. Zpětné doplnění
+souhrnů za zvolený rok: `npm run update:summaries -- --year 2026`. Ke čtení PDF je
+potřeba Python a balíček `pymupdf`. Před publikací spusťte `npm test`, `jekyll build`
+a `npm run check:site`.
 
 ## Publikace na GitHub Pages
 

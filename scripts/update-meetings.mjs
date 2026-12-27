@@ -28,6 +28,9 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { documentIdFromUrl, summaryHtml } from "./item-summary.mjs";
+import { extractPdfTexts, extractedResult } from "./pdf-text.mjs";
+import { publicSummary } from "./summarize-documents.mjs";
 
 const SITE = "https://www.praha12.cz";
 const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
@@ -319,13 +322,61 @@ function itemLink(item, title = escapeHtml(item.title)) {
   return `<a href="${escapeHtml(item.url)}" target="_blank" rel="noopener">${title}</a>`;
 }
 
+function itemHtml(item, title) {
+  return `${itemLink(item, title)}${summaryHtml(item.summary)}`;
+}
+
 export function buildLi(date, items) {
   const label = dateLabel(date);
   if (items.length === 1) {
-    return `<li><strong>${label}</strong> ${itemLink(items[0])}</li>`;
+    return `<li><strong>${label}</strong> ${itemHtml(items[0])}</li>`;
   }
-  const inner = items.map((it) => `<li>${itemLink(it)}</li>`).join("");
+  const inner = items.map((it) => `<li>${itemHtml(it)}</li>`).join("");
   return `<li><strong>${label}</strong><ul>${inner}</ul></li>`;
+}
+
+async function downloadPdf(url, dest) {
+  const response = await fetch(url, {
+    headers: { "User-Agent": USER_AGENT, Accept: "application/pdf,*/*" },
+    redirect: "follow",
+    signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
+  });
+  if (!response.ok) throw new Error(`GET ${url} -> ${response.status}`);
+  const buffer = Buffer.from(await response.arrayBuffer());
+  if (!buffer.length) throw new Error(`Prázdný dokument: ${url}`);
+  await fs.mkdir(path.dirname(dest), { recursive: true });
+  await fs.writeFile(dest, buffer);
+}
+
+async function attachSummaries(items, type) {
+  const jobs = [];
+  for (const item of items) {
+    if (!item.url) continue;
+    const id = documentIdFromUrl(item.url) || "dokument";
+    const dest = path.join(ROOT, ".tmp", "summaries", `${id}.pdf`);
+    try {
+      await downloadPdf(item.url, dest);
+      jobs.push({ item, dest });
+    } catch (error) {
+      console.warn(`  ! Souhrn se nepodařilo připravit: ${item.title} (${error.message})`);
+    }
+  }
+  if (!jobs.length) return items;
+  try {
+    const extracted = await extractPdfTexts(jobs.map((job) => job.dest));
+    for (const { item, dest } of jobs) {
+      const result = extractedResult(extracted, dest);
+      item.summary = publicSummary({
+        title: item.title,
+        text: result.text || "",
+        readable: Boolean(result.readable),
+        source: type,
+      });
+    }
+  } catch (error) {
+    console.warn(`  ! Čtení PDF pro souhrny selhalo: ${error.message}`);
+  }
+  return items;
 }
 
 function titleKey(title) {
@@ -434,6 +485,7 @@ async function run() {
       }
       const items = allItems.filter((item) => CHOLUPICE_RE.test(item.title));
       if (items.length === 0) continue;
+      await attachSummaries(items, type);
       console.log(`  + ${dateLabel(meeting.date)} (${TYPES[type].label}): ${items.length} položka/y s "Cholupice"`);
       for (const it of items) console.log(`      - ${it.code ? it.code + ": " : ""}${it.title}`);
       const year = meeting.date.year;

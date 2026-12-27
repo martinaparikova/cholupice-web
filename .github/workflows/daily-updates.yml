@@ -28,6 +28,14 @@ jobs:
         with:
           node-version: "22"
 
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install PDF extractor
+        run: pip install pymupdf
+
       - name: Update meetings
         id: meetings
         continue-on-error: true

@@ -39,6 +39,8 @@ test("renders safe, searchable cards and never inserts duplicate IDs", () => {
   assert.match(entry, /href="#oop-razicka-2026-11-10"/);
   assert.match(entry, /Přílohy uložené v archivu/);
   assert.match(entry, /Situace.pdf/);
+  assert.doesNotMatch(entry, /item-summary/);
+  assert.match(renderEntry(item, [{ ...item.documents[0], localUrl: "/assets/files/uredni-deska/2026/situace-456.pdf" }], "Na Ražické platí přechodná úprava provozu."), /<summary>Souhrn<\/summary>/);
   const source = "before\n    <!-- notice-board-entries -->\n    <!-- /notice-board-entries -->\nafter";
   const updated = insertEntries(source, [entry]);
   assert.equal(existingEntryIds(updated).has(item.id), true);

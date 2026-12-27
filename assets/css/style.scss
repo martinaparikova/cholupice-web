@@ -936,6 +936,25 @@ th, td {
 .notice-card__metadata strong { color: var(--ink); }
 .notice-card p { margin: 0.75rem 0; }
 .notice-card ul { margin-bottom: 0; }
+.item-summary {
+  margin: 0.45rem 0 0.2rem;
+}
+.item-summary > summary {
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 600;
+  color: var(--forest-2);
+}
+.item-summary p {
+  margin: 0.2rem 0 0.45rem;
+  max-width: 68ch;
+}
+[data-meeting-group] .item-summary {
+  display: block;
+  margin-top: 0.15rem;
+}
 .page__inner [data-meeting-group] {
   background: var(--card-bg);
   padding: 1.5rem 1rem;

@@ -9,6 +9,9 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { summaryHtml } from "./item-summary.mjs";
+import { extractPdfTexts, extractedResult } from "./pdf-text.mjs";
+import { publicSummary } from "./summarize-documents.mjs";
 
 const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const DATA_URL = "https://www.praha12.cz/opendata-uredni-deska";
@@ -122,7 +125,7 @@ function formatDate(value) {
   return match ? `${Number(match[3])}.${Number(match[2])}.${match[1]}` : value;
 }
 
-export function renderEntry(item, archivedDocuments) {
+export function renderEntry(item, archivedDocuments, summary = "") {
   const anchor = `${slug(item.title)}-${item.posted}`;
   const metadata = [
     `<span><strong>Vyvěšeno:</strong> ${escapeHtml(formatDate(item.posted))}</span>`,
@@ -133,7 +136,33 @@ export function renderEntry(item, archivedDocuments) {
   const documents = archivedDocuments.length
     ? `<h3>Přílohy uložené v archivu</h3><ul>${archivedDocuments.map((document) => `<li><a href="${escapeHtml(document.localUrl)}">${escapeHtml(document.title)}</a></li>`).join("")}</ul>`
     : "<p>Zdroj u této položky neuváděl přílohu ke stažení.</p>";
-  return `    <article class="notice-card" id="${escapeHtml(anchor)}" data-entry data-years="${escapeHtml(item.posted.slice(0, 4))}" data-notice-id="${encodeURIComponent(item.id)}">\n      <h2 class="entry-heading"><a href="#${escapeHtml(anchor)}">${escapeHtml(item.title)}</a></h2>\n      <div class="notice-card__metadata">${metadata}</div>\n      <p><a href="${escapeHtml(item.url)}" target="_blank" rel="noopener">Zobrazit původní záznam na Praha 12</a></p>\n      ${documents}\n    </article>`;
+  const summaryBlock = summaryHtml(summary);
+  return `    <article class="notice-card" id="${escapeHtml(anchor)}" data-entry data-years="${escapeHtml(item.posted.slice(0, 4))}" data-notice-id="${encodeURIComponent(item.id)}">\n      <h2 class="entry-heading"><a href="#${escapeHtml(anchor)}">${escapeHtml(item.title)}</a></h2>\n      <div class="notice-card__metadata">${metadata}</div>\n      ${summaryBlock ? `${summaryBlock}\n      ` : ""}<p><a href="${escapeHtml(item.url)}" target="_blank" rel="noopener">Zobrazit původní záznam na Praha 12</a></p>\n      ${documents}\n    </article>`;
+}
+
+async function summarizeArchivedDocuments(item, archivedDocuments) {
+  const files = archivedDocuments
+    .map((document) => path.join(ROOT, ...document.localUrl.split("/").filter(Boolean)))
+    .filter((file) => file.toLowerCase().endsWith(".pdf"));
+  if (!files.length) return "";
+  try {
+    const extracted = await extractPdfTexts(files);
+    let best = { text: "", readable: false, chars: 0 };
+    for (const file of files) {
+      const result = extractedResult(extracted, file);
+      const chars = String(result.text || "").length;
+      if (result.readable && chars > best.chars) best = { ...result, chars };
+    }
+    return publicSummary({
+      title: item.title,
+      text: best.text || "",
+      readable: Boolean(best.readable),
+      source: "deska",
+    });
+  } catch (error) {
+    console.warn(`  ! Souhrn se nepodařilo připravit: ${item.title} (${error.message})`);
+    return "";
+  }
 }
 
 export function insertEntries(content, entries) {
@@ -181,7 +210,7 @@ async function run() {
   for (const item of items) {
     const documents = [];
     for (const document of item.documents) documents.push(await downloadDocument(document, item.posted));
-    entries.push(renderEntry(item, documents));
+    entries.push(renderEntry(item, documents, await summarizeArchivedDocuments(item, documents)));
   }
   await fs.mkdir(ARCHIVE_DIR, { recursive: true });
   await fs.writeFile(INDEX_FILE, insertEntries(content, entries), "utf8");

@@ -17,6 +17,8 @@ test("extracts the document URL, not voting or meeting links", () => {
   const rendered = buildLi(date, [item]);
   assert.match(rendered, /&amp;id_dokumenty=120778/);
   assert.match(rendered, /target="_blank" rel="noopener"/);
+  assert.doesNotMatch(rendered, /item-summary/);
+  assert.match(buildLi(date, [{ ...item, summary: "Rada schvaluje dodatek pachtu." }]), /<summary>Souhrn<\/summary>/);
 });
 
 test("rejects missing or unexpected document markup", () => {
