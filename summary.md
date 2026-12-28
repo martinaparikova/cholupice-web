@@ -1,7 +1,7 @@
 ## Denní aktualizace Cholupice
 
-- Datum: 2026-12-27 06:36 UTC
-- Běh: https://github.com/martinaparikova/cholupice-web/actions/runs/52068492562
+- Datum: 2026-12-28 06:47 UTC
+- Běh: https://github.com/martinaparikova/cholupice-web/actions/runs/52240527175
 
 ### Jednání Rady a Zastupitelstva
 - **Selhalo** (pravděpodobně dočasný výpadek praha12.cz). Workflow to zkusí znovu příště.
